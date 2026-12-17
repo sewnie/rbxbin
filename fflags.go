@@ -16,7 +16,7 @@ func (f FFlags) Apply(versionDir string) error {
 	dir := filepath.Join(versionDir, "ClientSettings")
 	path := filepath.Join(dir, "ClientAppSettings.json")
 
-	err := os.Mkdir(dir, 0o755)
+	err := os.MkdirAll(dir, 0o755)
 	if err != nil && !errors.Is(err, os.ErrExist) {
 		return err
 	}
